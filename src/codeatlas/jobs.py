@@ -172,19 +172,19 @@ class Worker(threading.Thread):
     def __init__(self, conn_factory: Callable[[], sqlite3.Connection], handlers_factory, poll_s: float = 0.5):
         super().__init__(name="codeatlas-worker", daemon=True)
         self._conn_factory, self._handlers_factory, self.poll_s = conn_factory, handlers_factory, poll_s
-        self._stop = threading.Event()
+        self._stop_event = threading.Event()
 
     def stop(self) -> None:
-        self._stop.set()
+        self._stop_event.set()
 
     def run(self) -> None:
         conn = self._conn_factory()
         handlers = self._handlers_factory(conn)
-        while not self._stop.is_set():
+        while not self._stop_event.is_set():
             try:
                 done = run_next(conn, handlers)
             except sqlite3.OperationalError as exc:  # e.g. database briefly locked
                 log("worker.retry", error=str(exc))
                 done = None
             if done is None:
-                self._stop.wait(self.poll_s)
+                self._stop_event.wait(self.poll_s)
