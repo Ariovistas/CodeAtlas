@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# CodeAtlas workspaces and demo data
+.codeatlas/
+.codeatlas-demo/
+demo-data/
+
+# Local settings
+.env
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Evaluation output and backups
+eval-out/
+backups/

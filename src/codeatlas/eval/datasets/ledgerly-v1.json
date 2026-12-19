@@ -1,0 +1,696 @@
+{
+ "name": "ledgerly-v1",
+ "fixture": "ledgerly",
+ "ref": "HEAD",
+ "version": 1,
+ "description": "Hand-labelled questions about the synthetic Ledgerly repository. Families reports and frontend are held out: they are never used to tune weights.",
+ "holdout_families": [
+  "reports",
+  "frontend"
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "family": "auth",
+   "question": "How are user passwords hashed before they are stored?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/passwords.py",
+     "symbol": "hash_password"
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "family": "auth",
+   "question": "Where is a login password compared against the stored hash?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/passwords.py",
+     "symbol": "verify_password"
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "family": "auth",
+   "question": "How long does a login session token stay valid?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/sessions.py",
+     "symbol": "SessionStore.create_session"
+    },
+    {
+     "path": "ledgerly/auth/sessions.py",
+     "symbol": "SessionStore"
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "family": "auth",
+   "question": "What happens to the session token when a user logs out?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/sessions.py",
+     "symbol": "SessionStore.revoke"
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "family": "auth",
+   "question": "Which roles are allowed to edit an invoice?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/permissions.py",
+     "symbol": "can_edit_invoice"
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "family": "auth",
+   "question": "What stops a viewer from creating an invoice?",
+   "expected": [
+    {
+     "path": "ledgerly/auth/permissions.py",
+     "symbol": "require_role"
+    },
+    {
+     "path": "ledgerly/api.py",
+     "symbol": "handle_create_invoice"
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "family": "auth",
+   "question": "How are repeated login attempts throttled?",
+   "expected": [
+    {
+     "path": "ledgerly/api.py",
+     "symbol": "handle_login"
+    },
+    {
+     "path": "ledgerly/ratelimit.py",
+     "symbol": "TokenBucket.allow"
+    },
+    {
+     "path": "ledgerly/ratelimit.py",
+     "symbol": "TokenBucket"
+    }
+   ]
+  },
+  {
+   "id": "q08",
+   "family": "money",
+   "question": "How is a decimal amount string like 12.50 parsed into minor units?",
+   "expected": [
+    {
+     "path": "ledgerly/money.py",
+     "symbol": "to_minor_units"
+    }
+   ]
+  },
+  {
+   "id": "q09",
+   "family": "money",
+   "question": "Why does Ledgerly store money as integers instead of floats?",
+   "expected": [
+    {
+     "path": "ledgerly/money.py",
+     "symbol": null
+    },
+    {
+     "path": "README.md",
+     "symbol": null
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "family": "money",
+   "question": "How is an amount rounded when it is multiplied by a factor?",
+   "expected": [
+    {
+     "path": "ledgerly/money.py",
+     "symbol": "Money.scaled"
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "family": "money",
+   "question": "What happens when two amounts in different currencies are added?",
+   "expected": [
+    {
+     "path": "ledgerly/money.py",
+     "symbol": "Money.__add__"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "family": "money",
+   "question": "How is an amount formatted with two decimals and its currency code?",
+   "expected": [
+    {
+     "path": "ledgerly/money.py",
+     "symbol": "format_amount"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "family": "tax",
+   "question": "What GST rate is used for an unknown product category?",
+   "expected": [
+    {
+     "path": "ledgerly/tax.py",
+     "symbol": "tax_rate_for"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "family": "tax",
+   "question": "How is GST added on top of a net price?",
+   "expected": [
+    {
+     "path": "ledgerly/tax.py",
+     "symbol": "apply_gst"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "family": "invoices",
+   "question": "How is the total of an invoice computed?",
+   "expected": [
+    {
+     "path": "ledgerly/models.py",
+     "symbol": "Invoice.total"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "family": "invoices",
+   "question": "How is the gross price of a line item calculated including tax?",
+   "expected": [
+    {
+     "path": "ledgerly/models.py",
+     "symbol": "LineItem.gross"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "family": "invoices",
+   "question": "When is a newly created invoice due for payment?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/invoices.py",
+     "symbol": "create_invoice"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "family": "invoices",
+   "question": "Can an invoice with no line items be finalized?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/invoices.py",
+     "symbol": "finalize_invoice"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "family": "invoices",
+   "question": "Why can a paid invoice not be voided?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/invoices.py",
+     "symbol": "void_invoice"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "family": "invoices",
+   "question": "Can line items still be added after an invoice is finalized?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/invoices.py",
+     "symbol": "add_line_item"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "family": "payments",
+   "question": "When does an open invoice become paid?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/payments.py",
+     "symbol": "record_payment"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "family": "payments",
+   "question": "How much does the customer still owe on an invoice?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/payments.py",
+     "symbol": "outstanding_balance"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "family": "payments",
+   "question": "How are refunds handled on a paid invoice?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/payments.py",
+     "symbol": "refund_payment"
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "family": "payments",
+   "question": "How does the payment endpoint parse the amount it receives?",
+   "expected": [
+    {
+     "path": "ledgerly/api.py",
+     "symbol": "handle_pay"
+    }
+   ]
+  },
+  {
+   "id": "q25",
+   "family": "fx",
+   "question": "How is an amount converted to another currency?",
+   "expected": [
+    {
+     "path": "ledgerly/fx.py",
+     "symbol": "convert"
+    }
+   ]
+  },
+  {
+   "id": "q26",
+   "family": "fx",
+   "question": "What happens when no exchange rate is known for a currency pair?",
+   "expected": [
+    {
+     "path": "ledgerly/fx.py",
+     "symbol": "exchange_rate"
+    },
+    {
+     "path": "ledgerly/fx.py",
+     "symbol": "MissingRate"
+    }
+   ]
+  },
+  {
+   "id": "q27",
+   "family": "notify",
+   "question": "Which invoices get an overdue reminder?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/reminders.py",
+     "symbol": "overdue_invoices"
+    }
+   ]
+  },
+  {
+   "id": "q28",
+   "family": "notify",
+   "question": "How are overdue reminder emails sent to customers?",
+   "expected": [
+    {
+     "path": "ledgerly/billing/reminders.py",
+     "symbol": "send_overdue_reminders"
+    }
+   ]
+  },
+  {
+   "id": "q29",
+   "family": "notify",
+   "question": "How is an email delivered through the SMTP relay?",
+   "expected": [
+    {
+     "path": "ledgerly/notify/email.py",
+     "symbol": "EmailClient.send_email"
+    }
+   ]
+  },
+  {
+   "id": "q30",
+   "family": "notify",
+   "question": "How are the plain-text email templates filled in?",
+   "expected": [
+    {
+     "path": "ledgerly/notify/email.py",
+     "symbol": "render_template"
+    }
+   ]
+  },
+  {
+   "id": "q31",
+   "family": "storage",
+   "question": "What happens to draft invoices when a customer is deleted?",
+   "expected": [
+    {
+     "path": "ledgerly/storage.py",
+     "symbol": "InvoiceRepository.delete_customer"
+    }
+   ]
+  },
+  {
+   "id": "q32",
+   "family": "storage",
+   "question": "Which settings are read from environment variables?",
+   "expected": [
+    {
+     "path": "ledgerly/config.py",
+     "symbol": "load_settings"
+    }
+   ]
+  },
+  {
+   "id": "q33",
+   "family": "reports",
+   "question": "How is monthly revenue calculated?",
+   "expected": [
+    {
+     "path": "ledgerly/reports.py",
+     "symbol": "monthly_revenue"
+    }
+   ]
+  },
+  {
+   "id": "q34",
+   "family": "reports",
+   "question": "How are open invoices grouped by how many days past due they are?",
+   "expected": [
+    {
+     "path": "ledgerly/reports.py",
+     "symbol": "aging_report"
+    }
+   ]
+  },
+  {
+   "id": "q35",
+   "family": "reports",
+   "question": "How is the CSV export protected against spreadsheet formula injection?",
+   "expected": [
+    {
+     "path": "ledgerly/reports.py",
+     "symbol": "safe_cell"
+    },
+    {
+     "path": "ledgerly/reports.py",
+     "symbol": "export_csv"
+    }
+   ]
+  },
+  {
+   "id": "q36",
+   "family": "reports",
+   "question": "Which columns does the invoice CSV export contain?",
+   "expected": [
+    {
+     "path": "ledgerly/reports.py",
+     "symbol": "export_csv"
+    }
+   ]
+  },
+  {
+   "id": "q37",
+   "family": "frontend",
+   "question": "How does the web client format money for display?",
+   "expected": [
+    {
+     "path": "web/src/utils/money.ts",
+     "symbol": "formatMoney"
+    }
+   ]
+  },
+  {
+   "id": "q38",
+   "family": "frontend",
+   "question": "How does the web client parse an amount typed by the user?",
+   "expected": [
+    {
+     "path": "web/src/utils/money.ts",
+     "symbol": "parseAmount"
+    }
+   ]
+  },
+  {
+   "id": "q39",
+   "family": "frontend",
+   "question": "How does the invoice table put overdue invoices first?",
+   "expected": [
+    {
+     "path": "web/src/components/InvoiceTable.ts",
+     "symbol": "sortInvoices"
+    }
+   ]
+  },
+  {
+   "id": "q40",
+   "family": "frontend",
+   "question": "How does the web client send a payment to the API?",
+   "expected": [
+    {
+     "path": "web/src/api/client.ts",
+     "symbol": "ApiClient.payInvoice"
+    }
+   ]
+  },
+  {
+   "id": "q41",
+   "family": "frontend",
+   "question": "Where does the web client keep the signed-in user's token?",
+   "expected": [
+    {
+     "path": "web/src/state/session.ts",
+     "symbol": "SessionState"
+    },
+    {
+     "path": "web/src/state/session.ts",
+     "symbol": "SessionState.signIn"
+    }
+   ]
+  },
+  {
+   "id": "q42",
+   "family": "frontend",
+   "question": "How many days overdue is an invoice shown as in the table?",
+   "expected": [
+    {
+     "path": "web/src/utils/dates.ts",
+     "symbol": "daysOverdue"
+    }
+   ]
+  },
+  {
+   "id": "q43",
+   "family": "unanswerable",
+   "question": "How are invoices synced to QuickBooks?",
+   "expected": []
+  },
+  {
+   "id": "q44",
+   "family": "unanswerable",
+   "question": "Which payment gateway charges credit cards?",
+   "expected": []
+  },
+  {
+   "id": "q45",
+   "family": "unanswerable",
+   "question": "How is two-factor authentication configured?",
+   "expected": []
+  },
+  {
+   "id": "q46",
+   "family": "unanswerable",
+   "question": "Where are invoice PDFs rendered?",
+   "expected": []
+  },
+  {
+   "id": "q47",
+   "family": "unanswerable",
+   "question": "How is tenant data isolated between companies?",
+   "expected": []
+  },
+  {
+   "id": "q48",
+   "family": "unanswerable",
+   "question": "What Kubernetes manifests deploy the service?",
+   "expected": []
+  }
+ ],
+ "graph_truth": {
+  "note": "For each listed caller, every call it makes to another Ledgerly definition.",
+  "edges": [
+   {
+    "src": "handle_login",
+    "dst": "TokenBucket.allow"
+   },
+   {
+    "src": "handle_login",
+    "dst": "verify_password"
+   },
+   {
+    "src": "handle_login",
+    "dst": "SessionStore.create_session"
+   },
+   {
+    "src": "handle_create_invoice",
+    "dst": "require_role"
+   },
+   {
+    "src": "handle_create_invoice",
+    "dst": "create_invoice"
+   },
+   {
+    "src": "handle_finalize",
+    "dst": "require_role"
+   },
+   {
+    "src": "handle_finalize",
+    "dst": "finalize_invoice"
+   },
+   {
+    "src": "handle_pay",
+    "dst": "record_payment"
+   },
+   {
+    "src": "handle_pay",
+    "dst": "Money"
+   },
+   {
+    "src": "handle_pay",
+    "dst": "to_minor_units"
+   },
+   {
+    "src": "record_payment",
+    "dst": "InvoiceRepository.get_invoice"
+   },
+   {
+    "src": "record_payment",
+    "dst": "outstanding_balance"
+   },
+   {
+    "src": "record_payment",
+    "dst": "InvoiceRepository.save_invoice"
+   },
+   {
+    "src": "refund_payment",
+    "dst": "InvoiceRepository.get_invoice"
+   },
+   {
+    "src": "refund_payment",
+    "dst": "Money"
+   },
+   {
+    "src": "refund_payment",
+    "dst": "outstanding_balance"
+   },
+   {
+    "src": "refund_payment",
+    "dst": "InvoiceRepository.save_invoice"
+   },
+   {
+    "src": "send_overdue_reminders",
+    "dst": "overdue_invoices"
+   },
+   {
+    "src": "send_overdue_reminders",
+    "dst": "render_template"
+   },
+   {
+    "src": "send_overdue_reminders",
+    "dst": "format_amount"
+   },
+   {
+    "src": "send_overdue_reminders",
+    "dst": "outstanding_balance"
+   },
+   {
+    "src": "send_overdue_reminders",
+    "dst": "EmailClient.send_email"
+   },
+   {
+    "src": "convert",
+    "dst": "exchange_rate"
+   },
+   {
+    "src": "convert",
+    "dst": "Money"
+   },
+   {
+    "src": "apply_gst",
+    "dst": "tax_rate_for"
+   },
+   {
+    "src": "apply_gst",
+    "dst": "Money.scaled"
+   },
+   {
+    "src": "export_csv",
+    "dst": "InvoiceRepository.list_invoices"
+   },
+   {
+    "src": "export_csv",
+    "dst": "safe_cell"
+   },
+   {
+    "src": "export_csv",
+    "dst": "Invoice.total"
+   },
+   {
+    "src": "renderInvoiceTable",
+    "dst": "sortInvoices"
+   },
+   {
+    "src": "renderInvoiceTable",
+    "dst": "formatMoney"
+   },
+   {
+    "src": "renderInvoiceTable",
+    "dst": "formatDate"
+   },
+   {
+    "src": "sortInvoices",
+    "dst": "daysOverdue"
+   },
+   {
+    "src": "ApiClient.payInvoice",
+    "dst": "parseAmount"
+   },
+   {
+    "src": "ApiClient.payInvoice",
+    "dst": "ApiClient.headers"
+   },
+   {
+    "src": "SessionState.signIn",
+    "dst": "ApiClient.login"
+   },
+   {
+    "src": "SessionState.signIn",
+    "dst": "SessionState.isSignedIn"
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+# docker compose up --build   ->  http://127.0.0.1:8000
+# The first start builds the sample repositories and two demo-only users (see README).
+services:
+  codeatlas:
+    build: .
+    image: codeatlas:local
+    ports:
+      - "127.0.0.1:8000:8000"   # published on this machine only
+    environment:
+      CODEATLAS_DEMO: "1"
+      CODEATLAS_LLM: ${CODEATLAS_LLM:-auto}
+      CODEATLAS_OLLAMA_HOST: http://ollama:11434
+      CODEATLAS_OPENAI_API_KEY: ${CODEATLAS_OPENAI_API_KEY:-}
+    volumes:
+      - codeatlas-data:/data
+      # Mount your own repositories read-only to index them, e.g.:
+      # - ~/code:/repos:ro
+    restart: unless-stopped
+
+  # Optional local model for written answers:  docker compose --profile ollama up --build
+  # then:  docker compose exec ollama ollama pull qwen2.5-coder:1.5b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  codeatlas-data:
+  ollama-models:
